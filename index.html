@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#1a1033">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ohrwurm">
+  <title>Ohrwurm</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+
+    <!-- 1) Einrichtung: Client ID eintragen -->
+    <section id="screen-setup" class="screen" hidden>
+      <div class="logo">🎵</div>
+      <h1>Ohrwurm</h1>
+      <p class="lead">Einmalige Einrichtung</p>
+      <div class="card">
+        <label for="client-id">Spotify Client ID</label>
+        <input id="client-id" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. 3f9a…">
+        <p class="hint">Diese Redirect URI muss im Spotify-Dashboard eingetragen sein:</p>
+        <code id="redirect-uri" class="copyable" title="Antippen zum Kopieren"></code>
+        <button id="btn-save-client" class="btn primary">Speichern</button>
+      </div>
+    </section>
+
+    <!-- 2) Login -->
+    <section id="screen-login" class="screen" hidden>
+      <div class="logo">🎵</div>
+      <h1>Ohrwurm</h1>
+      <p class="lead">Das Musik-Ratespiel für die Familie</p>
+      <button id="btn-login" class="btn primary big">Mit Spotify verbinden</button>
+      <button id="btn-reset-client" class="btn link">Client ID ändern</button>
+    </section>
+
+    <!-- 3) Spiel -->
+    <section id="screen-game" class="screen" hidden>
+      <header class="topbar">
+        <span class="brand">🎵 Ohrwurm</span>
+        <button id="btn-settings" class="icon-btn" aria-label="Einstellungen">⚙︎</button>
+      </header>
+
+      <div id="stage" class="stage idle">
+        <div class="disc" aria-hidden="true">
+          <div class="disc-label">?</div>
+        </div>
+        <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <p id="status" class="status">Scanne eine Karte, um loszulegen</p>
+      </div>
+
+      <div id="reveal" class="reveal" hidden>
+        <img id="reveal-cover" alt="">
+        <div class="reveal-year" id="reveal-year"></div>
+        <div class="reveal-title" id="reveal-title"></div>
+        <div class="reveal-artist" id="reveal-artist"></div>
+      </div>
+
+      <div class="controls">
+        <button id="btn-scan" class="btn primary big">📷 Karte scannen</button>
+        <div class="row">
+          <button id="btn-toggle" class="btn" disabled>⏸ Pause</button>
+          <button id="btn-reveal" class="btn" disabled>👀 Auflösen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scanner-Overlay -->
+    <section id="scanner" class="scanner" hidden>
+      <video id="video" playsinline muted autoplay></video>
+      <canvas id="canvas" hidden></canvas>
+      <div class="scan-frame"></div>
+      <p class="scan-hint">QR-Code in den Rahmen halten</p>
+      <button id="btn-cancel-scan" class="btn big">Abbrechen</button>
+    </section>
+
+    <!-- Einstellungen -->
+    <section id="settings" class="sheet" hidden>
+      <div class="sheet-inner">
+        <h2>Einstellungen</h2>
+        <label class="switch-row">
+          <span>Zufällige Startstelle im Lied</span>
+          <input type="checkbox" id="opt-random-start">
+        </label>
+        <label class="switch-row">
+          <span>Lied in Schleife wiederholen</span>
+          <input type="checkbox" id="opt-repeat" checked>
+        </label>
+        <label class="switch-row">
+          <span>Vor dem Auflösen nachfragen</span>
+          <input type="checkbox" id="opt-confirm-reveal" checked>
+        </label>
+        <p class="hint">Abspielgerät: <span id="device-name">–</span></p>
+        <button id="btn-open-spotify" class="btn">Spotify-App öffnen</button>
+        <button id="btn-logout" class="btn">Von Spotify abmelden</button>
+        <button id="btn-close-settings" class="btn primary">Fertig</button>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" hidden></div>
+  </main>
+
+  <script src="jsQR.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
